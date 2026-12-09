@@ -49,13 +49,15 @@
 </script>
 <style>
   :root {
-    --bg: #0b0e14;
-    --card: #141a24;
-    --line: #222c3a;
-    --text: #e8eef7;
-    --muted: #9aa7b8;
+    --bg: #070b12;
+    --card: #121826;
+    --line: #22304a;
+    --text: #eef3fa;
+    --muted: #a4b1c4;
     --green: #16c784;
+    --green2: #00e5a0;
     --amber: #f7b733;
+    --blue: #3b82f6;
   }
   * { box-sizing: border-box; }
   body {
@@ -66,27 +68,36 @@
     -webkit-font-smoothing: antialiased;
   }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-  header.hero { padding: 56px 0 40px; text-align: center; background: radial-gradient(60% 90% at 50% 0%, #16233a 0%, var(--bg) 70%); }
-  h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.5px; }
-  h1 span { color: var(--green); }
+  header.hero { padding: 64px 0 48px; text-align: center; background: radial-gradient(70% 90% at 50% 0%, #1b3a5c 0%, #0e1a2e 45%, var(--bg) 75%); }
+  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(22,199,132,.14); border: 1px solid rgba(22,199,132,.4); color: var(--green2); font-size: 13px; font-weight: 700; letter-spacing: .4px; margin-bottom: 18px; }
+  h1 { font-size: clamp(30px, 5.5vw, 48px); line-height: 1.12; margin: 0 0 14px; letter-spacing: -0.8px; }
+  h1 span { background: linear-gradient(90deg, var(--green2), #4ade80 55%, var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lead { color: var(--muted); font-size: clamp(16px, 2.2vw, 19px); max-width: 640px; margin: 0 auto 28px; }
   .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 22px; border-radius: 12px; font-weight: 650; text-decoration: none;
+    padding: 14px 22px; border-radius: 14px; font-weight: 700; text-decoration: none;
     border: 1px solid var(--line); color: var(--text); background: var(--card);
-    transition: transform .12s ease, border-color .12s ease;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
   }
-  .btn:hover { transform: translateY(-1px); border-color: #36455c; }
-  .btn.primary { background: var(--green); color: #06231a; border-color: var(--green); }
+  .btn:hover { transform: translateY(-2px); border-color: #3d5a80; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+  .btn.primary { background: linear-gradient(135deg, var(--green2), var(--green)); color: #04241a; border-color: transparent; box-shadow: 0 8px 24px rgba(22,199,132,.35); }
+  .hero-img { max-width: 760px; margin: 34px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  .hero-img img { display: block; width: 100%; height: auto; }
+  .stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  .stats div { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; }
+  .stats strong { display: block; font-size: 18px; color: var(--green2); }
+  .stats span { font-size: 12.5px; color: var(--muted); }
   .meta { color: var(--muted); font-size: 13px; margin-top: 18px; }
-  section { padding: 44px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: clamp(21px, 3vw, 27px); margin: 0 0 8px; }
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(22px, 3vw, 28px); margin: 0 0 8px; }
   .sub { color: var(--muted); margin: 0 0 26px; }
   .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card { background: linear-gradient(180deg, #151d2e, var(--card)); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: transform .15s ease, border-color .15s ease; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(22,199,132,.5); }
   .card h3 { margin: 0 0 6px; font-size: 16px; }
   .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .card p + p { margin-top: 14px; }
   .ico { font-size: 20px; display: block; margin-bottom: 8px; }
   ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   ol.steps li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 20px 58px; position: relative; color: var(--muted); }
@@ -112,13 +123,20 @@
 <body>
 <header class="hero">
   <div class="wrap">
+    <span class="badge">✦ GRÁTIS · SEM CADASTRO · ANDROID E WINDOWS</span>
     <h1>Seu alerta toca quando o preço <span>chega onde você quer</span></h1>
     <p class="lead">O Real Crypto Alerts acompanha mais de 13.000 criptomoedas e dispara um alarme sonoro no celular ou no PC no instante em que sua meta de alta ou de baixa é atingida.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/Jbispo22/real-crypto-alerts/releases/download/v2.2.0/Real-Crypto-Alerts-release-2.3.1.apk">Baixar para Android (APK)</a>
-      <a class="btn" href="https://github.com/Jbispo22/real-crypto-alerts/releases/download/v2.2.0/Crypto.Alerts.Setup.2.2.1.exe">Baixar para Windows</a>
+      <a class="btn primary" href="https://github.com/Jbispo22/real-crypto-alerts/releases/download/v2.2.0/Real-Crypto-Alerts-release-2.3.1.apk">⬇ Baixar para Android (APK)</a>
+      <a class="btn" href="https://github.com/Jbispo22/real-crypto-alerts/releases/download/v2.2.0/Crypto.Alerts.Setup.2.2.1.exe">⬇ Baixar para Windows</a>
       <a class="btn" href="https://www.facebook.com/realcryptoalerts/">Seguir no Facebook</a>
     </div>
+    <div class="stats">
+      <div><strong>13.000+</strong><span>criptomoedas</span></div>
+      <div><strong>R$ 0</strong><span>para baixar e usar</span></div>
+      <div><strong>Sem login</strong><span>seus dados ficam no aparelho</span></div>
+    </div>
+    <div class="hero-img"><img src="./og.jpg" alt="Real Crypto Alerts — alertas de preço de criptomoedas"></div>
     <p class="meta">Android 2.3.1 · Windows 2.2.1 · grátis · sem cadastro</p>
   </div>
 </header>
@@ -191,4 +209,4 @@
   </div>
 </footer>
 </body>
-</html>
+        </html>
