@@ -213,7 +213,7 @@
     <h2>Fale conosco</h2>
     <p class="sub">Envie sua mensagem e seu e-mail de contato. Ela vai para a equipe Real Crypto Alerts, que responde pelo seu e-mail — a conversa não fica pública neste site.</p>
     <p class="sub"><strong>Quer anunciar no app?</strong> Fazemos propagandas dentro do aplicativo Android e do Windows. Entre em contato pelo formulário abaixo e conte o que você quer divulgar.</p>
-    <form action="https://real-crypto-alerts-admin.joaninhaatm.workers.dev/api/fale-conosco" method="POST" style="display:grid;gap:12px;max-width:560px">
+    <form id="fale-conosco" action="https://real-crypto-alerts-admin.joaninhaatm.workers.dev/api/fale-conosco" method="POST" style="display:grid;gap:12px;max-width:560px">
       <input type="hidden" name="_subject" value="Fale conosco — Real Crypto Alerts">
       <input type="hidden" name="_captcha" value="true">
       <input name="nome" required placeholder="Seu nome" style="padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)">
@@ -236,7 +236,9 @@
   </div>
 </footer>
 <script>
+fetch('https://real-crypto-alerts-admin.joaninhaatm.workers.dev/api/visitas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'visita',rotulo:'Visita ao site',url:location.href,pagina:location.href}),keepalive:true}).catch(function(){});
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var tipo=/releases\/download/.test(a.href)?'download':'clique';fetch('https://real-crypto-alerts-admin.joaninhaatm.workers.dev/api/'+(tipo==='download'?'downloads':'clicks'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:tipo,rotulo:a.textContent.trim(),url:a.href,pagina:location.href}),keepalive:true}).catch(function(){});});
+document.getElementById('fale-conosco').addEventListener('submit',function(e){e.preventDefault();var f=e.target;fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(){f.innerHTML='<p><strong>Mensagem enviada!</strong> A equipe Real Crypto Alerts responde pelo seu e-mail.</p>';}).catch(function(){alert('Nao foi possivel enviar agora. Tente novamente.');});});
 </script>
 </body>
 </html>
