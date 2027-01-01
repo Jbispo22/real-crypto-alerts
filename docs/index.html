@@ -234,7 +234,7 @@
     <p>Software proprietário, distribuído gratuitamente para uso pessoal e não comercial.</p>
     
   </div>
-</footer>
+<p><a href="https://transparencyreport.google.com/safe-browsing/search?url=jbispo22.github.io" target="_blank" rel="noopener">Verificar no Google Safe Browsing</a> · <a href="https://www.virustotal.com/gui/search/Real.Crypto.Alerts.2.3.4.apk" target="_blank" rel="noopener">Verificar APK no VirusTotal</a></p></footer>
 <script>
 fetch('https://real-crypto-alerts-admin.joaninhaatm.workers.dev/api/visitas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'visita',rotulo:'Visita ao site',url:location.href,pagina:location.href}),keepalive:true}).catch(function(){});
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var tipo=/releases\/download/.test(a.href)?'download':'clique';fetch('https://real-crypto-alerts-admin.joaninhaatm.workers.dev/api/'+(tipo==='download'?'downloads':'clicks'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:tipo,rotulo:a.textContent.trim(),url:a.href,pagina:location.href}),keepalive:true}).catch(function(){});});
